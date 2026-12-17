@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="Painel administrativo do Grupo EMUQOR">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#08090f;--panel:#11131d;--panel2:#191c2a;--line:#303447;--text:#ffffff;--muted:#b0b5c5;--blue:#398bff;--purple:#9a62ff;--pink:#ff5ca8;--green:#39d98a;--cyan:#4de1ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}.app-shell{min-height:100vh;display:flex}.sidebar{width:252px;background:#080e1d;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 32px}.brand-mark{width:40px;height:40px;border:1px solid #4d8cff;border-radius:12px;display:grid;place-items:center;font:700 24px 'Space Grotesk';color:#8db7ff;box-shadow:0 0 24px #367fff40}.brand b{display:block;font:700 16px 'Space Grotesk';letter-spacing:2px}.brand small{font-size:9px;letter-spacing:2px;color:var(--muted)}.side-label,.eyebrow{font-size:10px;letter-spacing:1.8px;color:#8393b2;font-weight:700}.side-label{padding:0 10px 12px}.nav-item{width:100%;display:flex;gap:13px;align-items:center;background:none;border:0;color:#a9b5cd;text-align:left;padding:12px;border-radius:9px;cursor:pointer;margin:2px 0}.nav-item:hover,.nav-item.active{background:#172544;color:#fff}.nav-item.active{box-shadow:inset 2px 0 var(--blue)}.sidebar-bottom{margin-top:auto;padding:16px 10px 0;border-top:1px solid var(--line);font-size:12px;color:#c2cce0}.sidebar-bottom small{display:block;color:var(--muted);padding:7px 0 0 14px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}.main{width:min(1400px,100%);padding:28px 4.2%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.topbar h1{font:600 25px 'Space Grotesk';margin:5px 0}.outline-btn{border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:#dce7ff;text-decoration:none;font-size:12px}.mobile-menu{display:none}.view{display:none}.view.active{display:block}.hero{position:relative;overflow:hidden;min-height:235px;padding:34px;border:1px solid #293b61;border-radius:18px;background:linear-gradient(110deg,#17213a,#17152d 55%,#321b3d)}.hero h2{font:600 clamp(27px,4vw,42px) 'Space Grotesk';margin:12px 0}.hero h2 span{background:linear-gradient(90deg,#ff78b8,#59a4ff 48%,#9c75ff);background-clip:text;color:transparent}.hero p,.section-head p{color:var(--muted);max-width:550px}.accent{color:var(--pink)}.orb{position:absolute;width:240px;height:240px;border-radius:50%;right:9%;top:-5px;background:radial-gradient(circle at 30% 30%,#ff5ca877,#398bff55 42%,#39d98a33 62%,transparent 72%);filter:blur(4px);border:1px solid #a98bff55;box-shadow:0 0 70px #9a62ff44}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 32px}.stat,.quick-card,.editor-form,.item-card,.empty{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.stat small,.quick-card small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font:600 27px 'Space Grotesk';margin-top:9px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:25px 0 16px}.section-head h2{font:600 21px 'Space Grotesk';margin:7px 0}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.quick-card{color:var(--text);text-align:left;cursor:pointer}.quick-card:hover{border-color:var(--green)}.quick-card b{display:block;color:var(--pink);font-size:24px;margin-bottom:17px}.quick-card strong{display:block;margin-bottom:5px}.notice{margin-top:20px;padding:14px 16px;border:1px solid #51458b;background:#1a1735;border-radius:10px;color:#c6c3e6;font-size:12px;line-height:1.6}.editor-form{margin:18px 0}.editor-form h3{margin-top:0;font:600 17px 'Space Grotesk'}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}.form-grid label{font-size:12px;color:#aebbd3;display:flex;flex-direction:column;gap:7px}.form-grid label.full{grid-column:1/-1}input,textarea,select{width:100%;border:1px solid #2a3854;background:#080f20;color:#edf3ff;border-radius:8px;padding:11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue)}textarea{resize:vertical;min-height:82px}.primary{background:linear-gradient(100deg,#ff5ca8 0%,#398bff 48%,#925cff 100%);border:0;color:white;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}.card-list{display:grid;gap:10px}.item-card{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.item-card h3{margin:0 0 6px;font:600 16px 'Space Grotesk'}.item-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.item-actions{display:flex;gap:7px;flex-wrap:wrap}.mini{background:#172541;color:#cfe0ff;border:1px solid #2d4268;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:11px}.danger{color:#ff9eae;border-color:#6a3448}.pill{display:inline-block;font-size:10px;color:#a9caff;background:#172b4c;border:1px solid #2c4a78;border-radius:30px;padding:4px 8px;margin-top:9px}.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.media-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.media-preview{height:140px;background:#111b31;display:grid;place-items:center;color:#8297bd;overflow:hidden}.media-preview img,.media-preview video{width:100%;height:100%;object-fit:cover}.media-info{padding:12px}.media-info b{font-size:13px}.media-info small{display:block;color:var(--muted);margin:5px 0 10px}.empty{color:var(--muted);text-align:center;padding:32px}footer{border-top:1px solid var(--line);margin-top:45px;padding:18px 0;color:#7786a3;font-size:10px;letter-spacing:1.5px}footer span{color:#5c8fff}.toast{position:fixed;bottom:22px;right:22px;background:#1b2d4e;border:1px solid #456da9;padding:12px 17px;border-radius:9px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}
+@media(max-width:900px){.sidebar{width:215px}.stats,.quick-grid{grid-template-columns:repeat(2,1fr)}.media-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app-shell{display:block}.sidebar{position:fixed;z-index:5;left:-270px;top:0;bottom:0;width:250px;transition:.25s;box-shadow:15px 0 40px #0008}.sidebar.open{left:0}.main{padding:18px 15px}.mobile-menu{display:block;background:#172541;color:white;border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin-right:10px}.topbar{justify-content:flex-start;gap:10px}.topbar>div{flex:1}.topbar h1{font-size:20px}.outline-btn{font-size:10px;padding:9px}.hero{padding:25px 20px;min-height:220px}.orb{right:-100px;opacity:.6}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.quick-grid{gap:8px}.quick-card{padding:13px}.form-grid{grid-template-columns:1fr}.form-grid label.full{grid-column:auto}.item-card{display:block}.item-actions{margin-top:12px}.media-grid{grid-template-columns:1fr 1fr}.section-head h2{font-size:19px}}
+
+  </style>
+  <title>EMUQOR CONTROL</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">E</div><div><b>EMUQOR</b><small>CONTROL CENTER</small></div></div>
+      <div class="side-label">GERENCIAMENTO</div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="dashboard">◈ <span>Painel geral</span></button>
+        <button class="nav-item" data-view="companies">▦ <span>Empresas</span></button>
+        <button class="nav-item" data-view="pages">▤ <span>Páginas e abas</span></button>
+        <button class="nav-item" data-view="media">▧ <span>Biblioteca de mídia</span></button>
+        <button class="nav-item" data-view="projects">◇ <span>Projetos</span></button>
+        <button class="nav-item" data-view="comments">☷ <span>Comentários</span></button>
+        <button class="nav-item" data-view="contacts">✉ <span>Contatos</span></button>
+        <button class="nav-item" data-view="ai">✳ <span>Links de IA</span></button>
+        <button class="nav-item" data-view="settings">⚙ <span>Configurações</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Protótipo local <small>Os dados ficam neste navegador.</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div><div class="eyebrow">GRUPO EMUQOR / ADMINISTRAÇÃO</div><h1 id="viewTitle">Painel geral</h1></div>
+        <a class="outline-btn" href="index-public.html" target="_blank">Visualizar site ↗</a>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div><div class="eyebrow accent">CENTRAL DE CONTROLE</div><h2>Construa. Gerencie.<br><span>Publique o futuro.</span></h2>
+          <p>Gerencie a presença digital do Grupo EMUQOR em um só lugar.</p></div>
+          <div class="orb"></div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="section-head"><div><div class="eyebrow">ACESSO RÁPIDO</div><h2>Áreas administrativas</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="pages"><b>＋</b><strong>Criar página</strong><small>Adicione novas abas ao site</small></button>
+          <button class="quick-card" data-go="media"><b>▧</b><strong>Enviar mídia</strong><small>Imagens, pôsteres e PDFs</small></button>
+          <button class="quick-card" data-go="projects"><b>◇</b><strong>Adicionar projeto</strong><small>Organize o portfólio do grupo</small></button>
+          <button class="quick-card" data-go="ai"><b>✳</b><strong>Links de IA</strong><small>Organize ferramentas futuras</small></button>
+        </div>
+        <div class="notice"><b>Importante:</b> este é um protótipo funcional local. Publicações ainda não são sincronizadas com um site online. A integração exige backend, autenticação e armazenamento em nuvem.</div>
+      </section>
+
+      <section class="view" id="view-companies">
+        <div class="section-head"><div><div class="eyebrow">ESTRUTURA CORPORATIVA</div><h2>Empresas do grupo</h2><p>Edite as descrições e o estágio de cada unidade.</p></div></div>
+        <div id="companiesList" class="card-list"></div>
+        <form id="companyForm" class="editor-form">
+          <h3>Adicionar empresa</h3><div class="form-grid">
+            <label>Nome<input name="name" required placeholder="Nome da empresa"></label>
+            <label>Área<input name="area" required placeholder="Área de atuação"></label>
+            <label class="full">Descrição<textarea name="description" required placeholder="Descrição institucional"></textarea></label>
+            <label>Status<select name="status"><option>Em desenvolvimento</option><option>Em operação</option><option>Visão futura</option></select></label>
+          </div><button class="primary">Adicionar empresa</button>
+        </form>
+      </section>
+
+      <section class="view" id="view-pages">
+        <div class="section-head"><div><div class="eyebrow">ESTRUTURA DO SITE</div><h2>Páginas e abas</h2><p>Crie seções e páginas que poderão compor a navegação pública.</p></div></div>
+        <form id="pageForm" class="editor-form">
+          <div class="form-grid"><label>Título<input name="title" required placeholder="Ex.: Nossa história"></label><label>Endereço / slug<input name="slug" required placeholder="nossa-historia"></label><label class="full">Conteúdo<textarea name="content" rows="4" placeholder="Texto da página"></textarea></label><label>Visibilidade<select name="status"><option>Rascunho</option><option>Publicado</option></select></label></div>
+          <button class="primary">＋ Criar página</button>
+        </form>
+        <div id="pagesList" class="card-list"></div>
+      </section>
+
+      <section class="view" id="view-media">
+        <div class="section-head"><div><div class="eyebrow">ARQUIVOS E CONTEÚDO</div><h2>Biblioteca de mídia</h2><p>Adicione pôsteres, imagens e documentos. Arquivos grandes de vídeo devem usar links externos nesta primeira versão.</p></div></div>
+        <form id="mediaForm" class="editor-form">
+          <div class="form-grid"><label>Título<input name="title" required placeholder="Título do arquivo"></label><label>Categoria<select name="category"><option>Imagem</option><option>Pôster</option><option>PDF</option><option>Vídeo / link</option></select></label>
+          <label class="full">Selecionar arquivo<input name="file" type="file" accept="image/*,application/pdf,video/mp4,video/webm"></label>
+          <label class="full">Ou URL externa (YouTube, Vimeo, etc.)<input name="url" type="url" placeholder="https://..."></label>
+          <label class="full">Descrição<textarea name="description" placeholder="Descrição ou legenda"></textarea></label></div>
+          <button class="primary">Adicionar à biblioteca</button>
+        </form>
+        <div id="mediaList" class="media-grid"></div>
+      </section>
+
+      <section class="view" id="view-projects">
+        <div class="section-head"><div><div class="eyebrow">PORTFÓLIO</div><h2>Projetos</h2><p>Diferencie iniciativas em operação, em desenvolvimento e futuras.</p></div></div>
+        <form id="projectForm" class="editor-form"><div class="form-grid">
+          <label>Nome<input name="title" required placeholder="Nome do projeto"></label><label>Empresa<input name="company" placeholder="Empresa responsável"></label>
+          <label>Status<select name="status"><option>Em desenvolvimento</option><option>Em operação</option><option>Visão futura</option></select></label>
+          <label class="full">Descrição<textarea name="description" placeholder="Descrição do projeto"></textarea></label>
+        </div><button class="primary">Adicionar projeto</button></form><div id="projectsList" class="card-list"></div>
+      </section>
+
+      <section class="view" id="view-comments">
+        <div class="section-head"><div><div class="eyebrow">MODERAÇÃO</div><h2>Comentários</h2><p>Comentários de visitantes serão moderados antes de aparecerem no site.</p></div></div>
+        <div class="empty">Nenhum comentário recebido neste protótipo.</div>
+      </section>
+
+      <section class="view" id="view-contacts">
+        <div class="section-head"><div><div class="eyebrow">RELACIONAMENTO</div><h2>Contatos e oportunidades</h2><p>Área reservada para mensagens de parceiros, colaboradores e interessados.</p></div></div>
+        <div class="empty">Nenhum contato recebido neste protótipo.</div>
+      </section>
+
+      <section class="view" id="view-ai">
+        <div class="section-head"><div><div class="eyebrow">FERRAMENTAS E CONEXÕES</div><h2>Links de inteligência artificial</h2><p>Cadastre atalhos para ferramentas de IA. Integrações por API serão configuradas futuramente no backend.</p></div></div>
+        <form id="aiForm" class="editor-form"><div class="form-grid">
+          <label>Nome da ferramenta<input name="name" required placeholder="Nome da IA"></label><label>Categoria<input name="category" placeholder="Ex.: Texto, imagem, vídeo"></label>
+          <label class="full">URL<input name="url" type="url" required placeholder="https://..."></label><label class="full">Observações<textarea name="notes" placeholder="Finalidade e observações"></textarea></label>
+        </div><button class="primary">＋ Adicionar link</button></form><div id="aiList" class="card-list"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-head"><div><div class="eyebrow">IDENTIDADE INSTITUCIONAL</div><h2>Configurações do site</h2><p>Personalize as informações básicas exibidas na demonstração pública.</p></div></div>
+        <form id="settingsForm" class="editor-form"><div class="form-grid">
+          <label>Nome do grupo<input name="group" value="Grupo EMUQOR"></label><label>Slogan<input name="tagline" value="Engenharia, inteligência e novas possibilidades."></label>
+          <label class="full">Apresentação<textarea name="about" rows="4">Um grupo tecnológico em desenvolvimento, estruturado para conectar empresas especializadas, soluções digitais e pesquisa.</textarea></label>
+        </div><button class="primary">Salvar configurações</button></form>
+        <div class="notice">Segurança: não compartilhe este protótipo como painel administrativo real. Ele ainda não possui autenticação nem controle de acesso no servidor.</div>
+      </section>
+      <footer>EMUQOR CONTROL <span>•</span> Protótipo inicial para evolução</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+const seedCompanies=[
+{name:"EMUQOR",area:"Holding e estratégia empresarial",description:"Estrutura central de estratégia, direção e desenvolvimento do grupo.",status:"Em desenvolvimento"},
+{name:"Genesis Sites",area:"Sites, plataformas e soluções digitais",description:"Unidade dedicada a soluções digitais, publicidade, marketing e futura produção audiovisual.",status:"Em desenvolvimento"},
+{name:"KACRPHTOR",area:"Automação e agentes autônomos",description:"Unidade planejada para automação e desenvolvimento de agentes autônomos.",status:"Visão futura"},
+{name:"RABPHUN-THETA",area:"Pesquisa e desenvolvimento em IA",description:"Unidade planejada para pesquisa e desenvolvimento em inteligência artificial.",status:"Visão futura"},
+{name:"SURKATH-OMEGA",area:"Engenharia de sistemas e infraestrutura",description:"Unidade planejada para engenharia de sistemas e infraestrutura tecnológica.",status:"Visão futura"}
+];
+const keys=["companies","pages","media","projects","aiLinks"];
+const data={}; keys.forEach(k=>{try{data[k]=JSON.parse(localStorage.getItem("emuqor_"+k))||[]}catch{data[k]=[]}});
+if(!data.companies.length)data.companies=seedCompanies;
+const save=k=>localStorage.setItem("emuqor_"+k,JSON.stringify(data[k]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){let e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function go(view){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$("#view-"+view).classList.add("active");document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#viewTitle").textContent=document.querySelector(`[data-view="${view}"]`)?.innerText.trim().replace(/^[◈▦▤▧◇☷✉✳⚙]\s*/,"")||"Painel geral";$("#sidebar").classList.remove("open");render()}
+$("#nav").addEventListener("click",e=>{let b=e.target.closest("[data-view]");if(b)go(b.dataset.view)});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+function removeItem(k,i){if(!confirm("Excluir este item?"))return;data[k].splice(i,1);save(k);render();toast("Item excluído.")}
+function listCards(el,arr,k,template){$(el).innerHTML=arr.length?arr.map((x,i)=>`<article class="item-card"><div>${template(x)}<span class="pill">${esc(x.status||x.category||"Cadastrado")}</span></div><div class="item-actions"><button class="mini danger" data-remove="${k}" data-i="${i}">Excluir</button></div></article>`).join(""):`<div class="empty">Nenhum item cadastrado.</div>`}
+function render(){
+$("#stats").innerHTML=[["Empresas",data.companies.length],["Páginas",data.pages.length],["Projetos",data.projects.length],["Mídias",data.media.length]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("");
+listCards("#companiesList",data.companies,"companies",x=>`<h3>${esc(x.name)}</h3><p>${esc(x.area)} · ${esc(x.description)}</p>`);
+listCards("#pagesList",data.pages,"pages",x=>`<h3>${esc(x.title)}</h3><p>/${esc(x.slug)} · ${esc(x.content)}</p>`);
+listCards("#projectsList",data.projects,"projects",x=>`<h3>${esc(x.title)}</h3><p>${esc(x.company)} · ${esc(x.description)}</p>`);
+listCards("#aiList",data.aiLinks,"aiLinks",x=>`<h3>${esc(x.name)}</h3><p>${esc(x.category)} · ${esc(x.url)}<br>${esc(x.notes)}</p>`);
+$("#mediaList").innerHTML=data.media.length?data.media.map((x,i)=>`<article class="media-card"><div class="media-preview">${x.dataUrl&&x.type.startsWith("image/")?`<img src="${x.dataUrl}">`:x.url?`<a href="${esc(x.url)}" target="_blank">Abrir link ↗</a>`:x.type==="application/pdf"?"PDF":x.type.startsWith("video/")?"VÍDEO":"ARQUIVO"}</div><div class="media-info"><b>${esc(x.title)}</b><small>${esc(x.category)} · ${esc(x.size||"Link externo")}</small><button class="mini danger" data-remove="media" data-i="${i}">Excluir</button></div></article>`).join(""):`<div class="empty">Sua biblioteca ainda está vazia.</div>`;
+}
+document.body.addEventListener("click",e=>{let b=e.target.closest("[data-remove]");if(b)removeItem(b.dataset.remove,+b.dataset.i)});
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+$("#companyForm").onsubmit=e=>{e.preventDefault();data.companies.push(formData(e.target));save("companies");e.target.reset();render();toast("Empresa adicionada.")};
+$("#pageForm").onsubmit=e=>{e.preventDefault();data.pages.push(formData(e.target));save("pages");e.target.reset();render();toast("Página criada.")};
+$("#projectForm").onsubmit=e=>{e.preventDefault();data.projects.push(formData(e.target));save("projects");e.target.reset();render();toast("Projeto adicionado.")};
+$("#aiForm").onsubmit=e=>{e.preventDefault();data.aiLinks.push(formData(e.target));save("aiLinks");e.target.reset();render();toast("Link de IA salvo.")};
+$("#mediaForm").onsubmit=async e=>{e.preventDefault();let f=e.target, d=formData(f), file=f.elements.file.files[0];let item={title:d.title,category:d.category,description:d.description,url:d.url,type:file?.type||"link",size:file?Math.round(file.size/1024)+" KB":""};
+if(file){if(file.size>4*1024*1024){toast("Arquivo acima de 4 MB. Use um link externo ou reduza o arquivo.");return}if(file.type.startsWith("image/")||file.type==="application/pdf"){item.dataUrl=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}else if(!file.type.startsWith("video/")){toast("Formato não suportado.");return}}
+if(!file&&!d.url){toast("Escolha um arquivo ou informe uma URL.");return}data.media.push(item);save("media");f.reset();render();toast("Mídia adicionada ao protótipo.")};
+$("#settingsForm").onsubmit=e=>{e.preventDefault();localStorage.setItem("emuqor_settings",JSON.stringify(formData(e.target)));toast("Configurações salvas neste navegador.")};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+  </script>
+  <!-- Versão de arquivo único: CSS e JavaScript incorporados. PWA offline requer manifest e service worker separados. -->
+</body>
+</html>
